@@ -150,3 +150,7 @@
       margin: 0 auto 10px;
     }
   
+    footer{
+      display: flex;
+      justify-content: center;
+    }
