@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Halftone Art Generator</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <div class="container">
+    <h1>✨ Halftone Art Generator ✨</h1>
+    
+    <div class="upload-area" id="uploadArea">
+      <h3>📸 Drop your image here or click to upload</h3>
+      <p>Supports JPG, PNG, GIF, WEBP</p>
+      <input type="file" id="upload" accept="image/*" style="display: none;">
+    </div>
+    
+    <div class="controls">
+      <div class="control-group">
+        <label for="dotSize">🔘 Dot Size</label>
+        <input type="range" id="dotSize" min="2" max="25" value="8" step="0.5">
+        <div class="value-display" id="dotSizeValue">8px</div>
+      </div>
+      
+      <div class="control-group">
+        <label for="spacing">📐 Dot Spacing</label>
+        <input type="range" id="spacing" min="1" max="5" value="2" step="0.1">
+        <div class="value-display" id="spacingValue">2x</div>
+      </div>
+      
+      <div class="control-group">
+        <label for="contrast">🌗 Contrast</label>
+        <input type="range" id="contrast" min="0.5" max="3" value="1.2" step="0.1">
+        <div class="value-display" id="contrastValue">1.2</div>
+      </div>
+      
+      <div class="control-group">
+        <label for="dotColor">🎨 Dot Color</label>
+        <input type="color" id="dotColor" value="#000000">
+      </div>
+      
+      <div class="control-group">
+        <label for="bgColor">🖼️ Background</label>
+        <input type="color" id="bgColor" value="#ffffff">
+      </div>
+      
+      <div class="control-group">
+        <label for="resolution">📏 Resolution</label>
+        <select id="resolution">
+          <option value="0.5">Low (Fast)</option>
+          <option value="0.7">Medium</option>
+          <option value="1" selected>High (Slow)</option>
+          <option value="1.5">Ultra HD</option>
+        </select>
+      </div>
+    </div>
+    
+    <div>
+      <button id="generate" disabled>🎨 Generate Halftone</button>
+      <button id="download" disabled>💾 Download Result</button>
+      <button id="reset">🔄 Reset</button>
+    </div>
+    
+    <div class="canvas-container">
+      <canvas id="canvas"></canvas>
+      <div id="processing" class="processing hidden">
+        <div class="spinner"></div>
+        <div>Processing image...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
